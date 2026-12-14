@@ -1,0 +1,6 @@
+line_id,name,mode,fare,headway_min
+M1,Metro Línea 1,metro,0.50,4
+B10,Bus 10 Universidad,bus,0.30,10
+B22,Bus 22 Expreso Aeropuerto,bus,1.20,20
+B35,Bus 35 Circular Sur,bus,0.30,12
+T5,Teleférico Colinas,cable,0.40,6
