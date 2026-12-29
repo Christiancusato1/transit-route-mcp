@@ -90,9 +90,20 @@ src/transit_route_mcp/
 tests/
   test_network.py   # objectives, transfer penalty, legs, lookup, validation
   test_server.py    # tools called through the MCP server
+agent-skill/        # the same engine packaged as a SKILL.md agent skill
 ```
 
 The routing core has no MCP dependency, so it can be tested and reused on its own.
+
+## Use it as an agent skill
+
+The routing engine is also packaged as an agent skill in [`agent-skill/`](agent-skill/), for agents that read `SKILL.md` instead of connecting to an MCP server. `scripts/plan_route.py` bundles the same state-space Dijkstra from `network.py` behind a small CLI (Python 3.10+, standard library only, no network).
+
+- `validate` checks the three CSV files; `route FROM TO --objective time|cost|transfers|all` plans trips; `stops` and `summary` describe the network.
+- The `SKILL.md` explains the CSV format so the agent can build the files from a plain description of a network.
+- The fictional sample city from [`data/`](data/) is included.
+
+To install it, copy the folder into your agent's skills directory, for example `~/.claude/skills/transit-route-planner/` for Claude Code. It is also listed on [Agensi](https://www.agensi.io/creators/christian-cusato).
 
 ## Roadmap
 
